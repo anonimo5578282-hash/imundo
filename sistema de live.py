@@ -81,8 +81,8 @@ boot = ["""\033[32m
    |                                                    |           |
    |wireshark                               [6]         |___________|
    |                                                    |           |
-   |passar tempo                            [7]         | wordlist  |
-   |                                                    |   [30]    |
+   |passar tempo                            [7]         |wordlist 20|
+   |                                                    |           |
    |interface do ettercap                   [8]         |           |
    |____________________________________________________|___________|
 \033[0m
@@ -96,7 +96,7 @@ WordOsint = ["""\033[32m
    §                                 §
    §sherlock      [11]               §
    §                                 §
-   §                                 §
+   §Ipinfo        [12]               §
    §                                 § 
    §                                 §
    §                                 §
@@ -134,6 +134,22 @@ WordDock = ["""
 
 """]
 
+def Ipinfo():
+    ip = input("WPscan: ").strip()
+
+    if not ip:
+      print("sem IP")
+      return
+
+    inf = shutil.which("ipinfo")
+
+    if not inf:
+       print("ipinfo não encontrado")
+       return
+
+    subprocess.run([inf, ip], check=False)
+    input("\ndigite enter para sair...")
+
 def wpscaN():
     wp = input("WPscan: ").strip()
 
@@ -161,7 +177,7 @@ def phoneinfog():
       print("esta sem numero!")
       return
 
-    foga = shutil.which("phoneinfoga")
+    foga = shutil.which("phoneinfoga ")
 
     if not foga:
        print("phoneinfoga não encontrado no PATH")
@@ -418,10 +434,14 @@ while True:
      elif escolha1 == "00":
       print("bye")
 
- elif escolha == "30":
+     elif escolha1 == "12":
         carregamento()
         os.system("clear")
-        print("digite o G para gerar e B para baixar V para ver a wordlist")
+        Ipinfo()
+
+     elif escolha == "30":
+        carregamento()
+        print("digite o G para gerar e B para baixar wordlist")
         word = input(": ").lower()
 
         if word == "g":
@@ -431,7 +451,7 @@ while True:
            ver = input(": ").lower()
            if ver == "y":
                os.system("clear")
-               os.system("which palavras.txt")
+               os.system("ls -l palavras.txt")
                input("pressione enter para voltar: ")
 
            elif word == "n":
@@ -442,15 +462,17 @@ while True:
         elif word == "b":
            os.system("clear")
            os.system("sudo apt install cewl")
+           print("quer ver a onde esta a wordlist? Y/n")
+           ver = input(": ").lower()
+           if ver == "y":
+               os.system("clear")
+               os.system("ls -l /usr/share/wordlists/rockyou.txt")
+               input("pressione enter para voltar: ")
 
-        elif word == "v":
-           os.system("clear")
-           os.system("ls -l palavras.txt")
-           os.system("cat palavras.txt")
-           os.system("which palavras.txt")
-           time.sleep(1)
-           input("pressione enter para voltar...")
-
+           elif word == "n":
+              os.system("clear")
+              print("ok")
+              input("pressione enter para voltar: ")
 
  else :
     print(f"tax tolo fei tirou {escolha} da onde?")
