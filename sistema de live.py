@@ -135,7 +135,7 @@ WordDock = ["""
 """]
 
 def Ipinfo():
-    ip = input("WPscan: ").strip()
+    ip = input("Ipinfo: ").strip()
 
     if not ip:
       print("sem IP")
